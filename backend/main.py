@@ -136,7 +136,6 @@ async def analyze(resume: UploadFile = File(...), job_description: str = Form(..
     for name, present in sections.items():
         if not present:
             suggestions.append(f"Your resume seems to be missing a '{name}' section or detail.")
-
     return {
         "match_score": final_score,
         "skill_match_percent": round(skill_score, 1),
